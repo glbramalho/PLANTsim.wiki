@@ -19,12 +19,14 @@ More information soon...
 * Sensor: switch
 * Memory: bit/word; r/o ou r/w
 
-## Sintaxe (.plant):
+## Syntax (.plant):
 
 * `<id>`: device or process variable identification
 * `<id>` = <device>.<variable>.<property>
 * `<value>` = True/False/number/logic_expression
 * `<unity> <id> <prop1> <value1> [<prop2> <value2>...]`
+* `<procvar_id> type <procvar_type> <prop1> <value1> [<prop2> <value2>...]`
+* `<device_id> type <device_type> <prop1> <value1> [<prop2> <value2>...]`
 
 ## Example:
 ```
@@ -44,7 +46,49 @@ unity tk2 enabled true sequence 0 label tank_0
 
 # PLANTsim GRAFCET language
 
+## Syntax (.prg):
+* `step` `<number>` `[True/False]`
+* `action` `<type>` `<id>=True/False/number`
+* `transition` `<prev_steps>` `to` `<nxt_steps>` `<expression>`
+
+## Example:
+```
+step 0 true
+    action cont tk3.fv.active=true, tk3.fc.active=true
+    action timed 10 tk3.fv.active
+    transition 0 to 10,40 tk2.level.pv<=5
+step 10 
+    action cont tk3.fv.active=false
+    transition 10 to 30 true
+step 30 
+    action cont tk3.fv.active=false
+    transition 30 to 40 true
+step 40 
+    action cont tk2.fc.active=true , tk3.fc.active=false
+    transition 40 to 0 tk2.level.pv>=7
+```
+
+
 # PLANTsim event simulation language
+
+## Syntax
+* `<id>` é um identificador para variáveis de processo
+* `<id>` = `<device>.<variable>.<property>`
+* `<value>` = `True`/`False`/`number`
+
+```
+<id> <value> ==> <id> receives <value>
+<id> = <value> ==> logical expression returning true/false
+```
+
+## Example:
+```
+at <time> <id> <value>
+if <logic_expression> <id2> <value2>
+at 24 tk3.level.sp 2000
+if not(tk3.lsh.active) tk3.fv.active false
+```
+
 
 # Ideas for engineering students
 
