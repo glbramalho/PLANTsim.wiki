@@ -15,4 +15,4 @@ PLANTsim event simulation language
 
 Ideas for engineering students
 
-PLANTsim brief explanation - in Portuguese
+[PLANTsim insights - Portuguese version](https://github.com/glbramalho/PLANTsim/wiki/PLANTsim-insights---Portuguese-version)
