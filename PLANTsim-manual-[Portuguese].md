@@ -8,7 +8,7 @@
 * Interface de texto simples
 * Configuração por meio de arquivos de texto
 
-# Sintaxe PLANTsim:
+## Sintaxe PLANTsim:
 * PLANT: Linguagem de modelagem e definição dos componentes da planta
 * SIM: Linguagem do simulador de eventos
 * PRG: Linguagem de programação GRAFCET adaptado para texto
