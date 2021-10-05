@@ -71,7 +71,7 @@ step 40
 
 # PLANTsim event simulation language
 
-## Syntax
+## Syntax (.sim)
 * `<id>` é um identificador para variáveis de processo
 * `<id>` = `<device>.<variable>.<property>`
 * `<value>` = `True`/`False`/`number`
