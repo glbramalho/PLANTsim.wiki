@@ -1,9 +1,10 @@
 # Características:
 * Multiplataforma: roda em macos, Windows, Linux
+* Modelagem da planta em linguagem de alto nível
 * Comunicação MODBUS TCP (Mestre ou Escravo): SCADA, EcoStruxure Basic
 * Simulação de dispositivos de controle PID
 * Simulador de eventos
-* Programação em linguagem GRAFCET adaptada
+* Programação em linguagem GRAFCET adaptada para texto
 * Interface de texto simples
 * Configuração por meio de arquivos de texto
 
@@ -11,7 +12,7 @@
 * PLANTsim.exe: executável
 * PLANTsim.ini: arquivo de configuração
 * PLANTsim.sim: simulador de eventos
-* PLANTsim.plant: definição da planta
+* PLANTsim.plant: modelagem da planta
 * PLANTsim.prg: programa GRAFCET
 * PLANTsim.log: log da simulação (não implementado)
 * PLANTsim.dic: tradução (não implementado)
@@ -39,8 +40,8 @@
 É possível compartilhar um endereço com mais de 1 ID (dispositivo) para acionamento simultâneo
 
 Por exemplo: 
-* em caminhos alternativos ou paralelos dois ou mais atuadores precisam ser ativados simultaneamente: tk3.fc4 e tk2.fc5 juntos simulam uma única bomba que transfere líquido tanto para tk3 quanto para tk2.
-* as variáveis manipuladas tk3.fc4.mv e tk2.fc5.mv também podem possuir o mesmo endereço - neste exemplo, é mandatório
+* em caminhos alternativos ou paralelos dois ou mais atuadores precisam ser ativados simultaneamente: `tk3.fc4` e `tk2.fc5` juntos simulam uma única bomba que transfere líquido tanto para `tk3` quanto para `tk2`.
+* as variáveis manipuladas `tk3.fc4.mv` e `tk2.fc5.mv` também podem possuir o mesmo endereço - neste exemplo, é mandatório
 
 
 # Arquivo de configuração (.ini)
