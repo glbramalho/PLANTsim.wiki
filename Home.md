@@ -1,9 +1,6 @@
 Welcome to the PLANTsim wiki!
 
-PLANTsim was developed by Geraldo L. B. Ramalho to emulate the behavior of an industrial process. It was designed to create a digital twin of a didactic industrial process plant used to teach automation and industrial networks concepts. PLANTsim can be used to demonstrate automation techniques and
-to develop industrial controller programming and supervisory control skills. This software was
-developed in Python and is distributed as an open-source framework to teach industrial
-automation concepts and techniques to engineering students.
+PLANTsim was developed by Geraldo L. B. Ramalho to emulate the behavior of an industrial process. It was designed to create a digital twin model of a didactic industrial process plant used to teach automation and industrial networks concepts and techniques to engineering students. PLANTsim has been used to demonstrate automation techniques and develop industrial controller programming and supervisory control skills. This software was developed in Python and is distributed as an open-source framework under MIT License. You a welcome to contribute to the improvement of PLANTsim.
 
 [PLANTsim manual - Portuguese version](https://github.com/glbramalho/PLANTsim/wiki/PLANTsim-manual-%5BPortuguese%5D)
 
