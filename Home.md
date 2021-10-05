@@ -14,3 +14,5 @@ PLANTsim GRAFCET language
 PLANTsim event simulation language
 
 Ideas for engineering students
+
+PLANTsim brief explanation - in Portuguese
