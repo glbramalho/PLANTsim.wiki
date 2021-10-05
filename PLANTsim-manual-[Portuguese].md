@@ -8,6 +8,11 @@
 * Interface de texto simples
 * Configuração por meio de arquivos de texto
 
+# Sintaxe PLANTsim:
+* PLANT: Linguagem de modelagem e definição dos componentes da planta
+* SIM: Linguagem do simulador de eventos
+* PRG: Linguagem de programação GRAFCET adaptado para texto
+
 # Arquivos:
 * PLANTsim.exe: executável
 * PLANTsim.ini: arquivo de configuração
@@ -70,11 +75,6 @@ slave_ip 192.168.0.123 # endereço IP do escravo
 slave_port 502 # porta MODBUS no escravo (default = 502) 
 slave_addr 1 # endereço MODBUS do escravo
 ```  
-
-# Sintaxe PLANTsim:
-* PLANT: Definição dos componentes da planta
-* SIM: Simulador de eventos
-* PRG: Programa GRAFCET adaptado para texto
 
 ## Elementos PLANTsim:
 * Unity: procvar, sensor, actuator
