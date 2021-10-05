@@ -5,7 +5,7 @@ to develop industrial controller programming and supervisory control skills. Thi
 developed in Python and is distributed as an open-source framework to teach industrial
 automation concepts and techniques to engineering students.
 
-[PLANTsim insights - Portuguese version](https://github.com/glbramalho/PLANTsim/wiki/PLANTsim-manual-%5BPortuguese%5D)
+[PLANTsim manual - Portuguese version](https://github.com/glbramalho/PLANTsim/wiki/PLANTsim-manual-%5BPortuguese%5D)
 
 
 More information soon...
