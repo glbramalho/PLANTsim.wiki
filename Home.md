@@ -21,7 +21,7 @@ More information soon...
 
 ## Sintaxe (.plant):
 
-* `<id>`: identificador para as variáveis de processo
+* `<id>`: device or process variable identification
 * `<id>` = <device>.<variable>.<property>
 * `<value>` = True/False/number/logic_expression
 * `<unity> <id> <prop1> <value1> [<prop2> <value2>...]`
