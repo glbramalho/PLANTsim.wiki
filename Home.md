@@ -92,3 +92,6 @@ if not(tk3.lsh.active) tk3.fv.active false
 
 # Ideas for engineering students
 
+* undergraduate projects
+* academic research (tesis)
+
