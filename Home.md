@@ -5,14 +5,16 @@ to develop industrial controller programming and supervisory control skills. Thi
 developed in Python and is distributed as an open-source framework to teach industrial
 automation concepts and techniques to engineering students.
 
+[PLANTsim insights - Portuguese version](https://github.com/glbramalho/PLANTsim/wiki/PLANTsim-insights---Portuguese-version)
+
+
 More information soon...
 
-PLANTsim modeling language
+# PLANTsim modeling language
 
-PLANTsim GRAFCET language
+# PLANTsim GRAFCET language
 
-PLANTsim event simulation language
+# PLANTsim event simulation language
 
-Ideas for engineering students
+# Ideas for engineering students
 
-[PLANTsim insights - Portuguese version](https://github.com/glbramalho/PLANTsim/wiki/PLANTsim-insights---Portuguese-version)
