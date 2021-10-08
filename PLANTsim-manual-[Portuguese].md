@@ -60,7 +60,7 @@ sim_file PLANTsim_example.sim # arquivo com regras dos eventos da simulação
 sim_execute False # ativa simulador de eventos
 sim_timeout 5*60 # tempo máximo de execução da simulação
 prg_file PLANTsim_example0.prg # arquivo com programa GRAFCET em texto
-prg_execute false # executar programa GRAFCET
+prg_execute false # ativa execução do programa GRAFCET
 prg_timeout 5*60 # tempo máximo de execução do programa
 memory_ini_addr 0 # endereço inicial da memória
 bit_length 32 # quantidade de bits de leitura e de escrita
@@ -93,7 +93,7 @@ slave_addr 1 # endereço MODBUS do escravo
 ```
 unity tk2 enabled true sequence 0 label tank_0
     procvar 
-        level type proccess_var pv 8 wordr_pv 0 sp 10 wordw_sp 0 
+        level type level_var pv 8 wordr_pv 0 sp 10 wordw_sp 0 
               limits 0,50 sys generic() noise 0.01 loss 0
     actuator 
         fc type controller active false bit 5 flow 0.2 pid PID() 
@@ -101,8 +101,8 @@ unity tk2 enabled true sequence 0 label tank_0
         fv type relay active false bit 6 flow 0.1 from_pv tk3.level 
            inlet true label onoff_valve
     sensor
-        lsh type switch active false bit 16 from_pv level > 0.5
-        lsl type switch active false bit 17 from_pv level > 0.01
+        lsh type switch active level>0.5 bit 16
+        lsl type switch active level>0.01 bit 17
 ```
 
 ### OBSERVAÇÕES
@@ -130,7 +130,7 @@ Caminhos alternativos ou paralelos acionados por um único atuador na planta fí
 ```
 unity tk2 enabled true sequence 0 label tank_0
     procvar 
-        level type proccess_var pv 8 wordr_pv 0 sp 10 wordw_sp 0 
+        level type level_var pv 8 wordr_pv 0 sp 10 wordw_sp 0 
 limits 0,50 sys generic() noise 0.01 loss 0
     actuator 
         fc1 type controller active false bit 5 flow 0.2 pid PID() 
@@ -165,18 +165,18 @@ Caso exista um misturador e ele esteja acionado, o cálculo da média é acelera
 * `<id>` é um identificador para variáveis de processo
 * `<id>` = `<device>.<variable>.<property>`
 * `<value>` = `True`/`False`/`number`
+* Atribuição:`<id>=<value>` ==> <id> recebe <value>
+* Expressão: `<id>=<value>` ==> expressão lógica true/false
 * Sintaxe:
 ```
-<id> <value> ==> <id> recebe <value>
-<id> = <value> ==> expressão lógica true/false
+at <time> <id>=<value>
+if <logic_expression> <id2>=<value2>
 ```
 
-* Comandos:
+* Exemplo:
 ```
-at <time> <id> <value>
-if <logic_expression> <id2> <value2>
-at 24 tk3.level.sp 2000
-if not(tk3.lsh.active) tk3.fv.active false
+at 24 tk3.level.sp=2000
+if not(tk3.lsh.active) tk3.fv.active=false
 ```
 
 ## Linguagem GRAFCET adaptada para texto (.prg):
