@@ -19,24 +19,63 @@ More information soon...
 ## Syntax (.plant):
 
 * `<id>`: device or process variable identification
-* `<id>` = <device>.<variable>.<property>
-* `<value>` = True/False/number/logic_expression
+* `<id>` = `<device>.<variable>.<property>`
+* `<value>` = `True/False/number/logic_expression`
 * `<unity> <id> <prop1> <value1> [<prop2> <value2>...]`
-* `<procvar_id> type <procvar_type> <prop1> <value1> [<prop2> <value2>...]`
-* `<device_id> type <device_type> <prop1> <value1> [<prop2> <value2>...]`
+* `<id> type <type> <prop1> <value1> [<prop2> <value2>...]`
 
-### Basic format:
+### Basic format (sections):
 ```
 unity unity_id enabled <true/false>
   procvar
-     pv_id <space> type <type> param_j <space> value_j [if <tag_id>]
+     pv_id <space> type <pv_type> param_j <space> value_j [if <tag_id>]
   actuator
-     tag_id <space> type <type> active <false/true> param_j <space> value_j
+     tag_id <space> type <act_type> active <false/true> param_j <space> value_j
   sensor
-     tag_id <space> type <type> active <false/true/expression> param_j <space> value_j
+     tag_id <space> type <sen_type> active <false/true/expression> param_j <space> value_j
 ```
-* Required: `procvar`
-* Expression: logical expression using _ids_ (space not allowed)
+> `param_j <space> value_j` initializes parameters; they depend on the section
+
+> `procvar` section is required; `actuator` and `sensor` are optionals
+
+> `<expression>` is any Python-like boolean expression using _ids_ (spaces are not allowed)
+
+## Parameters:
+
+* Section `procvar`: 
+```
+type <pv_type>                          (level, temperature, ph, o2, turbidity, aux)
+pv <int> or <int_numeric_expression>
+sp <int> or <int_numeric_expression>
+wordr_pv <word_mem_addr>
+wordr_sp <word_mem_addr>
+limits <int_range_min>,<int_range_max>
+sys <function_handle>                    (generic())
+noise <real> or <numeric_expression>
+loss <real> or <numeric_expression>
+```
+* Section `actuator`:
+```
+type <act_type>                          (controller, relay)
+active <boolean> or <boolean_expression>
+bit <int_mem_addr>
+flow <real>
+pid <function_handle>                    (PID())
+k <controller_parameters>
+mv <int>
+from_pv <pv_id>
+[to_pv <pv_id>]
+inlet <boolean>
+label <string>
+```
+
+* Section `sensor`:
+```
+type <act_type>                          (switch)
+active <boolean> or <boolean_expression>
+bit <int_mem_addr>
+label <string>
+```
 
 ### Example:
 ```
@@ -44,6 +83,8 @@ unity tk2 enabled true sequence 0 label tank_0
     procvar 
         level type level_var pv 8 wordr_pv 0 sp 10 wordw_sp 0 
               limits 0,50 sys generic() noise 0.01 loss 0
+        tmp type temperature_var pv int(rnd()*10)+20 limits 0,100 
+              sys generic() noise 0.0 loss 0.0
     actuator 
         fc type controller active false bit 5 flow 0.2 pid PID() 
            k 0.8,0.01,0 mv 0 from_pv level inlet true label ctrl_valve
@@ -86,9 +127,8 @@ step 40
 # PLANTsim event simulation language
 
 ## Syntax (.sim)
-* `<id>` é um identificador para variáveis de processo
-* `<id>` = `<device>.<variable>.<property>`
-* `<value>` = `True`/`False`/`number`
+* `at <time> <id>=<value>`
+* `if <logic_expression> <id2>=<value2>`
 
 > attribution `<id>=<value>` ==> <id> receives <value>
 
@@ -96,8 +136,6 @@ step 40
 
 ### Example:
 ```
-at <time> <id>=<value>
-if <logic_expression> <id2>=<value2>
 at 24 tk3.level.sp=2000
 if not(tk3.lsh.active) tk3.fv.active=false
 ```
